@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EV Dashboard – CT006-3-3-APLC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1>Electric Vehicle Dashboard</h1>
+        <p class="subtitle">CT006-3-3-APLC &nbsp;·&nbsp; Functional Programming with JavaScript</p>
+      </div>
+      <span class="header-badge">Node.js + Express</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── OPERATIONS PANEL ───────────────────────────── -->
+    <section class="ops-panel">
+
+      <!-- 1. Display All -->
+      <div class="op-card">
+        <h2>Display</h2>
+        <div class="btn-stack">
+          <button class="btn-primary" onclick="displayAll()">All Vehicles</button>
+          <button onclick="findAllBEV()">All BEV (JS)</button>
+          <button class="btn-prolog" onclick="findAllBEVProlog()">All BEV (Prolog)</button>
+        </div>
+      </div>
+
+      <!-- 2. Filter by Year -->
+      <div class="op-card">
+        <h2>Filter by Model Year</h2>
+        <p class="field-hint">Type a year or pick one from the dataset.</p>
+        <div class="input-row">
+          <input type="number" id="yearInput" placeholder="e.g. 2022" min="1999" max="2026">
+          <button onclick="applyFilters()">Search</button>
+        </div>
+        <select id="yearSelect" class="filter-select" onchange="applyYearOption()">
+          <option value="">Choose a year...</option>
+        </select>
+      </div>
+
+      <!-- 3. Filter by Make -->
+      <div class="op-card">
+        <h2>Filter by Make</h2>
+        <p class="field-hint">Type a make or choose one from the dataset.</p>
+        <div class="input-row">
+          <input type="text" id="makeInput" placeholder="e.g. TESLA">
+          <button onclick="applyFilters()">Search</button>
+        </div>
+        <button class="btn-prolog btn-full" onclick="searchMakeProlog()">Search (Prolog)</button>
+        <select id="makeSelect" class="filter-select" onchange="applyMakeOption()">
+          <option value="">Choose a make...</option>
+        </select>
+      </div>
+
+      <!-- 4. Filter by City -->
+      <div class="op-card">
+        <h2>Filter by City</h2>
+        <p class="field-hint">Type a city or choose one from the dataset.</p>
+        <div class="input-row">
+          <input type="text" id="cityInput" placeholder="e.g. Seattle">
+          <button onclick="applyFilters()">Search</button>
+        </div>
+        <button class="btn-prolog btn-full" onclick="searchCityProlog()">Search (Prolog)</button>
+        <select id="citySelect" class="filter-select" onchange="applyCityOption()">
+          <option value="">Choose a city...</option>
+        </select>
+      </div>
+
+      <!-- 5. Range Threshold -->
+      <div class="op-card">
+        <h2>Range Above (miles)</h2>
+        <div class="input-row">
+          <input type="number" id="thresholdInput" placeholder="e.g. 200" min="0">
+          <button onclick="applyFilters()">Search</button>
+        </div>
+        <button class="btn-prolog btn-full" onclick="searchThresholdProlog()">Search (Prolog)</button>
+        <button class="btn-secondary filter-clear" onclick="clearFilters()">Clear Filters</button>
+      </div>
+
+      <!-- 6. Analytics -->
+      <div class="op-card">
+        <h2>Analytics</h2>
+        <div class="btn-stack">
+          <button onclick="getAverageRange()">Average Range</button>
+          <button onclick="getMaxRange()">Max Range Vehicle</button>
+          <button onclick="getBEVCount()">Count BEV</button>
+          <button onclick="getPHEVCount()">Count PHEV</button>
+        </div>
+      </div>
+
+      <!-- 7. Sort -->
+      <div class="op-card">
+        <h2>Sort Dataset</h2>
+        <div class="btn-stack">
+          <button onclick="sortByRange()">By Range (High → Low)</button>
+          <button onclick="sortByYear()">By Year (Oldest First)</button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── RESULTS AREA ────────────────────────────────── -->
+    <section class="results-panel" id="resultsPanel">
+      <div class="placeholder">
+        <div class="placeholder-icon">⚡</div>
+        <p>Select an operation above to view results.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="client.js"></script>
+</body>
+</html>

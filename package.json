@@ -1,0 +1,16 @@
+{
+  "name": "ev-dashboard",
+  "version": "1.0.0",
+  "description": "Self-contained Electric Vehicle Dashboard project",
+  "main": "src/server/index.js",
+  "scripts": {
+    "extract": "node scripts/extract-data.js",
+    "extract:all": "node scripts/extract-data.js --all",
+    "prolog": "node scripts/generate-prolog.js",
+    "setup": "npm run extract && npm run prolog",
+    "start": "node src/server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

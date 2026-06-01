@@ -1,0 +1,347 @@
+/* =====================================================
+   style.css – EV Dashboard
+   CT006-3-3-APLC – Advanced Programming Language Concepts
+   ===================================================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0f1117;
+  --surface:  #1a1d27;
+  --surface2: #20243a;
+  --border:   #2a2d3e;
+  --primary:  #4f8ef7;
+  --bev:      #22c55e;
+  --phev:     #a78bfa;
+  --text:     #e2e8f0;
+  --muted:    #64748b;
+  --radius:   8px;
+  --shadow:   0 2px 8px rgba(0,0,0,.4);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ─────────────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, #1a2f54 0%, #0f1117 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 20px 32px;
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header h1    { font-size: 1.6rem; font-weight: 700; color: #fff; }
+.subtitle    { color: var(--muted); margin-top: 3px; font-size: 13px; }
+.header-badge {
+  background: rgba(79,142,247,.15);
+  border: 1px solid rgba(79,142,247,.3);
+  border-radius: 6px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+/* ── MAIN LAYOUT ─────────────────────────────────────── */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 32px;
+}
+
+/* ── OPERATIONS PANEL ────────────────────────────────── */
+.ops-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.op-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.op-card h2 {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* ── INPUTS ──────────────────────────────────────────── */
+.input-row { display: flex; gap: 8px; }
+
+input[type="text"],
+input[type="number"],
+select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-size: 13px;
+  min-height: 36px;
+  outline: none;
+  padding: 7px 11px;
+  transition: background-color .2s, border-color .2s, box-shadow .2s;
+}
+input[type="text"],
+input[type="number"] {
+  flex: 1;
+  min-width: 0;
+}
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,142,247,.14);
+}
+input::placeholder { color: var(--muted); }
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79,142,247,.14);
+}
+
+.field-hint {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.filter-select {
+  appearance: none;
+  background-color: #111827;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 15px,
+    calc(100% - 12px) 15px;
+  background-repeat: no-repeat;
+  background-size: 6px 6px, 6px 6px;
+  cursor: pointer;
+  margin-top: 9px;
+  padding-right: 34px;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+.filter-select:hover {
+  background-color: #151c2a;
+  border-color: #384155;
+}
+.filter-select:focus {
+  background-image:
+    linear-gradient(45deg, var(--primary) 50%, transparent 50%),
+    linear-gradient(135deg, transparent 50%, var(--primary) 50%);
+  background-position:
+    calc(100% - 18px) 17px,
+    calc(100% - 12px) 17px;
+}
+.filter-select option {
+  background: #111827;
+  color: var(--text);
+}
+
+/* ── BUTTONS ─────────────────────────────────────────── */
+button {
+  background: var(--primary);
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 13px;
+  transition: opacity .15s, transform .1s;
+  white-space: nowrap;
+}
+button:hover  { opacity: .85; }
+button:active { transform: scale(.97); }
+
+.btn-primary { width: 100%; }
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+}
+.btn-prolog {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  color: #fff;
+  font-weight: 600;
+  position: relative;
+}
+.btn-prolog::before {
+  content: "λ";
+  display: inline-block;
+  margin-right: 6px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+.btn-full {
+  width: 100%;
+  margin-top: 7px;
+}
+
+.btn-stack   { display: flex; flex-direction: column; gap: 7px; }
+.btn-stack button { width: 100%; }
+.filter-clear {
+  margin-top: 9px;
+  width: 100%;
+}
+
+/* ── RESULTS PANEL ───────────────────────────────────── */
+.results-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 320px;
+  padding: 20px;
+}
+
+/* Placeholder (empty state) */
+.placeholder {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 200px;
+  justify-content: center;
+}
+.placeholder-icon { font-size: 2rem; }
+
+/* Results header row */
+.results-header {
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  flex-wrap: wrap;
+}
+.results-title { font-size: 1rem; font-weight: 600; }
+.results-meta  { color: var(--muted); font-size: 12px; }
+
+/* ── VEHICLE GRID ────────────────────────────────────── */
+.vehicle-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.vehicle-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 15px;
+  transition: border-color .2s;
+}
+.vehicle-card:hover { border-color: var(--primary); }
+
+.vc-head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+.vc-name  { font-size: .9rem; font-weight: 600; }
+.vc-year  {
+  background: var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+.vc-info          { color: var(--muted); font-size: 13px; }
+.vc-info p        { margin-top: 4px; }
+.vc-range         { color: var(--text); font-weight: 600; }
+
+/* EV type badges */
+.badge {
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+.badge-bev  { background: rgba(34,197,94,.15); color: var(--bev); }
+.badge-phev { background: rgba(167,139,250,.15); color: var(--phev); }
+
+/* ── STAT CARD ───────────────────────────────────────── */
+.stat-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 0 auto;
+  max-width: 420px;
+  padding: 32px 24px;
+  text-align: center;
+}
+.stat-value { color: var(--primary); font-size: 3.2rem; font-weight: 700; line-height: 1.1; }
+.stat-label { color: var(--muted); font-size: 13px; margin-top: 10px; }
+
+/* ── PAGINATION ──────────────────────────────────────── */
+.pagination {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.pagination button       { background: var(--surface2); color: var(--text); }
+.pagination button:hover { background: var(--border); opacity: 1; }
+.pagination .btn-viewall { background: var(--primary); color: #fff; }
+.page-info               { color: var(--muted); font-size: 12px; }
+
+/* ── NO RESULTS ──────────────────────────────────────── */
+.no-results {
+  color: var(--muted);
+  padding: 48px;
+  text-align: center;
+}
+
+/* ── LOADING ─────────────────────────────────────────── */
+.loading {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  height: 120px;
+  justify-content: center;
+}
+.spinner {
+  animation: spin .8s linear infinite;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  height: 20px;
+  width: 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 600px) {
+  main         { padding: 16px; }
+  header       { padding: 14px 16px; }
+  .ops-panel   { grid-template-columns: 1fr 1fr; }
+  .vehicle-grid{ grid-template-columns: 1fr; }
+}
